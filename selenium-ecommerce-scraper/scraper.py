@@ -5,7 +5,7 @@ from webdriver_manager.chrome import ChromeDriverManager
  
 import pandas as pd 
 import time
-URL =  "https://webscraper.io/test-sites/e-comerce/ajax/computers/laptops"
+URL =  "https://webscraper.io/test-sites/e-commerce/ajax/computers/laptops"
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install())) 
 driver.get (URL) 
 time.sleep(3) 
@@ -17,6 +17,6 @@ for product in products:
     link = product.find_element(By.CLASS_NAME, "title").get_attribute("href") 
     print(f"{title} {price} {link}")
     data.append({"Title" : title, "Price": price, "Link": link}) 
-pd.Dataframe(data).to_csv("laptops.csv", index=False) 
+pd.DataFrame(data).to_csv("laptops.csv", index=False) 
 print("\n scraping complete Data saved to laptops.csv")
 driver.quit()
